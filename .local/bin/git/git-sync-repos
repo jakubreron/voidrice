@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+local_repos() {
+  find . -type d -exec test -e '{}/.git' ';' -print -prune
+}
+
+dotfiles_repos() {
+  # NOTE: single folders with echo
+  echo "$HOME/.config/nvim" 
+  find "$XDG_SRC_HOME" "$DOTFILES_DIR" -type d -exec test -e '{}/.git' ';' -print -prune
+}
+
+projects_repos() {
+  find "$PROJECTS_DIR" -type d -exec test -e '{}/.git' ';' -print -prune
+}
+
+case "${1:-local}" in
+  local) repos=$(local_repos);;
+  dotfiles) repos=$(dotfiles_repos);;
+  projects) repos=$(projects_repos);;
+esac
+
+echo "$repos" | while read -r REPO; do
+  GIT_STATUS="$(git -C "$REPO" status --porcelain)"
+
+  BRANCH=$(git -C "$REPO" rev-parse --abbrev-ref HEAD)
+
+  if [ -n "$GIT_STATUS" ]; then
+    echo "❗ $(basename "$REPO") has local changes, so it wasn't updated."
+    continue;
+  fi
+
+  git -C "$REPO" pull --quiet origin "$BRANCH" &
+
+  echo "✅ $(basename "$REPO") was updated on $(basename "$BRANCH")."
+done

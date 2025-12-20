@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+path="$XDG_PICTURES_DIR/Screenshots"
+output="$(date '+%y%m%d-%H%M-%S').png"
+
+case "$(printf "a selected area\\nfull screen\\na selected area (edit)\\nfull screen (edit)" | rofi -dmenu -p "Screenshot which area?")" in
+    "a selected area") sleep 1 & grim -g "$(slurp)" ${path}/pic-selected-"${output}" ;;
+    "full screen") sleep 1 & grim ${path}/pic-full-"${output}" ;;
+    "a selected area (edit)") sleep 1 & grim -g "$(slurp)" - | swappy -f - ;;
+    "full screen (edit)") sleep 1 & grim - | swappy -f - ;;
+esac

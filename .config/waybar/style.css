@@ -1,0 +1,149 @@
+@import "./colorscheme.css";
+
+#waybar {
+  font-family: sans-serif, monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+#waybar,
+#workspaces button {
+  color: @text;
+}
+
+/* NOTE: first element gives "padding" top-bottom to the whole bar */
+/* WARNING: :first-child doesn't work for some reason */
+#waybar > * {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  margin-left: 4px;
+}
+
+/* NOTE: first and last childs should have margin-left/right with the same value */
+#waybar > :last-child {
+  margin-right: 4px;
+}
+
+tooltip {
+  font-size: 13.5px;
+  opacity: 0.9;
+  background: @base;
+  border: 2px solid @blue;
+  border-radius: 10px;
+}
+
+tooltip * {
+  font-family: monospace;
+  color: @text;
+  text-shadow: none;
+}
+
+#workspaces {
+  margin-right: 8px;
+}
+#workspaces button {
+  border-radius: 4px;
+  margin-right: 2px;
+}
+#workspaces button.active {
+  background-color: @surface0;
+  color: @blue;
+}
+#workspaces button.urgent {
+  font-weight: bold;
+  color: @red;
+  background-color: rgba(255, 0, 0, 0.2);
+}
+
+#custom-weather-precip-chance {
+  padding-left: 6px;
+}
+#custom-weather-low {
+  padding: 0 4px;
+}
+#custom-weather-high {
+  padding-right: 6px;
+}
+
+#workspaces button,
+#mpd,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#temperature,
+#battery,
+#tray,
+#backlight,
+#clock {
+  transition: 0.25s;
+  transition-property: color, background-color;
+  padding: 0 6px;
+}
+
+#battery,
+#battery.charging {
+  color: @green;
+}
+
+#battery.warning:not(.charging),
+#battery.critical:not(.charging) {
+  font-weight: bold;
+}
+
+#battery.warning:not(.charging) {
+  color: @peach;
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+  text-shadow: 0 0 4px @red;
+}
+
+#network.disconnected {
+  color: @red;
+}
+
+#memory,
+#cpu {
+  color: @sapphire;
+}
+
+#temperature {
+  color: @red;
+}
+#temperature.critical {
+  font-weight: bold;
+  text-shadow: 0 0 4px @red;
+}
+
+#backlight {
+  color: @yellow;
+}
+
+#mpd.disconnected {
+  color: @red;
+}
+#mpd.paused,
+#pulseaudio.muted {
+  color: @overlay2;
+}
+
+#pulseaudio {
+  color: @flamingo;
+}
+#pulseaudio.bluetooth:not(.muted) {
+  color: @blue;
+}
+
+#custom-weather-precip-chance {
+  color: @sky;
+}
+
+#custom-weather-low {
+  color: @teal;
+}
+
+#custom-weather-high {
+  color: @peach;
+}

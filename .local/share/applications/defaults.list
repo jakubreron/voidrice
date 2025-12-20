@@ -1,0 +1,27 @@
+[Default Applications]
+text/english=text.desktop
+text/plain=text.desktop
+text/x-makefile=text.desktop
+text/x-c++hdr=text.desktop
+text/x-c++src=text.desktop
+text/x-chdr=text.desktop
+text/x-csrc=text.desktop
+text/x-java=text.desktop
+text/x-moc=text.desktop
+text/x-pascal=text.desktop
+text/x-tcl=text.desktop
+text/x-tex=text.desktop
+application/x-shellscript=text.desktop
+text/x-c=text.desktop
+text/x-c++=text.desktop
+application/octet-stream=text.desktop
+application/xml=text.desktop
+application/json=text.desktop
+text/x-patch=text.desktop
+application/javascript=text.desktop
+text/markdown=text.desktop
+text/x-markdown=text.desktop
+text/html=text.desktop
+text/css=text.desktop
+text/javascript=text.desktop
+text/x-chdr=text.desktop

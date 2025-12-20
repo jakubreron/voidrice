@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# A dmenu wrapper script for system functions.
+case "$(readlink -f /sbin/init)" in
+	*systemd*) ctl='systemctl' ;;
+	*) ctl='loginctl' ;;
+esac
+
+case "$(printf "🔒 lock\n🚪 logout $WM\n♻️ renew $WM\n🔃 reboot\n🖥️shutdown\n💤 sleep\n📺 display off" | rofi -dmenu -p Action)" in
+	'🔒 lock') hyprlock ;;
+	"🚪 logout $WM") hyprctl dispatch exit ;;
+	"♻️ renew $WM") hyprctl reload;;
+	'💤 sleep') $ctl suspend -i ;;
+	'🔃 reboot') $ctl reboot -i ;;
+	'🖥️shutdown') $ctl poweroff -i ;;
+	*) exit 1 ;;
+esac

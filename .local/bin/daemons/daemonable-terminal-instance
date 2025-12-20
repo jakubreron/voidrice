@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+socket_path="/run/user/1000/Alacritty-wayland-1-50274.sock"
+command="alacritty --socket $socket_path"
+
+if [ -e "$socket_path" ]; then
+  $command msg create-window "$@"
+else
+  $command "$@"
+fi

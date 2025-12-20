@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+case "$(uname -s)" in
+  Linux*)
+    if command -v "$PACKAGE_MANAGER" >/dev/null 2>&1; then
+      log-pretty-message "Cleaning the $PACKAGE_MANAGER cache" "🧹📦"
+      $PACKAGE_MANAGER -Sc --noconfirm
+    fi
+
+    if command -v pacman >/dev/null 2>&1; then
+      log-pretty-message "Cleaning unused pacman dependencies" "🧹📦"
+      sudo pacman -Rns --noconfirm "$(pacman -Qtdq)"
+    fi
+
+    if command -v profile-cleaner >/dev/null 2>&1; then
+      log-pretty-message "Cleaning the firefox profile" "🧹🦊"
+      profile-cleaner f
+    fi
+
+    ;;
+  Darwin)
+    log-pretty-message "Cleaning the DS_Store rubbish" "🧹🍏"
+    find "$HOME" -type f -name '*.DS_Store' -ls -delete
+    ;;
+esac
+
+find "$HOME" -type f -name 'nohup.out' -ls -delete

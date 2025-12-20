@@ -1,0 +1,44 @@
+Dw $XDG_DOWNLOAD_DIR
+Pi $XDG_PICTURES_DIR
+Vi $XDG_VIDEOS_DIR
+Do $XDG_DOCUMENTS_DIR
+Mu $XDG_MUSIC_DIR
+
+Tr $TORRENTS_DIR
+
+Pr $PROJECTS_DIR
+Prw $PROJECTS_DIR/work
+Prp $PROJECTS_DIR/personal
+
+Cl $CLOUD_DIR/
+Clb $CLOUD_DIR/Backups
+Cld $CLOUD_DIR/Documents
+Cldb $CLOUD_DIR/Documents/Books
+Clp $CLOUD_DIR/Pictures
+Clpw $CLOUD_DIR/Pictures/Wallpapers
+Clv $CLOUD_DIR/Videos
+
+Cf $XDG_CONFIG_HOME
+Cft $XDG_CONFIG_HOME/tmux
+Cfz $XDG_CONFIG_HOME/zsh
+Cfh $XDG_CONFIG_HOME/hypr
+Cfw $XDG_CONFIG_HOME/waybar
+
+Cfd $DOTFILES_DIR
+Cfdp $PKGLIST_DIR
+Cfdu $DOTFILES_DIR/universal
+Cfdv $DOTFILES_DIR/voidrice
+Cfdm $DOTFILES_DIR/macos
+
+Cfnv $XDG_CONFIG_HOME/nvim
+
+Lbn $XDG_BIN_HOME
+Lsr $XDG_SRC_HOME
+Lst $XDG_STATE_HOME
+Lsh $XDG_DATA_HOME
+Lshnv $XDG_DATA_HOME/nvim
+
+Ca $XDG_CACHE_HOME
+
+Php /etc/php/
+Phpc /etc/php/conf.d

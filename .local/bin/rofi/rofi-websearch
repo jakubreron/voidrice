@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+
+# -----------------------------------------------------------------------------
+# Info:
+#   author:    Miroslav Vidovic
+#   file:      web-search.sh
+#   created:   24.02.2017.-08:59:54
+#   revision:  ---
+#   version:   1.0
+# -----------------------------------------------------------------------------
+# Requirements:
+#   rofi
+# Description:
+#   Use rofi to search the web.
+# Usage:
+#   web-search.sh
+# -----------------------------------------------------------------------------
+# Script:
+
+declare -A URLS
+
+URLS=(
+  ["google"]="https://www.google.com/search?q="
+  ["bing"]="https://www.bing.com/search?q="
+  ["yahoo"]="https://search.yahoo.com/search?p="
+  ["duckduckgo"]="https://www.duckduckgo.com/?q="
+  ["yandex"]="https://yandex.ru/yandsearch?text="
+  ["goodreads"]="https://www.goodreads.com/search?q="
+  ["mdn"]="https://developer.mozilla.org/en-US/search?q="
+  ["wai-aria"]="https://www.w3.org/TR/wai-aria-1.2/#"
+  ["github"]="https://github.com/search?q="
+  ["stackoverflow"]="http://stackoverflow.com/search?q="
+  ["caniuse"]="https://caniuse.com/?search="
+  ["caniemail"]="https://caniemail.com/search/?s="
+  ["npmjs"]="https://npmjs.com/search?q="
+  ["bundlephobia"]="https://bundlephobia.com/package/"
+  ["fontawesome"]="https://fontawesome.com/v5/search?q="
+  ["searchcode"]="https://searchcode.com/?q="
+  ["openhub"]="https://www.openhub.net/p?ref=homepage&query="
+  ["superuser"]="http://superuser.com/search?q="
+  ["askubuntu"]="http://askubuntu.com/search?q="
+  ["piratebay"]="https://thepiratebay.org/search/"
+  ["myanimelist"]="https://myanimelist.net/search/all?q="
+  ["youtube"]="https://www.youtube.com/results?search_query="
+  ["vimawesome"]="http://vimawesome.com/?q="
+  ["jisho"]="https://jisho.org/search/"
+  ["kanji"]="https://jisho.org/search/%23kanji "
+  ["allegro"]="https://allegro.pl/listing?string="
+  ["allegrolokalnie"]="https://allegrolokalnie.pl/oferty/q/"
+  ["olx"]="https://www.olx.pl/oferty/q-"
+  ["aur"]="https://aur.archlinux.org/packages?O=0&K="
+)
+
+# List for rofi
+gen_list() {
+    for i in "${!URLS[@]}"
+    do
+      echo "$i"
+    done
+}
+
+main() {
+  # Pass the list to rofi
+  platform=$( (gen_list) | rofi -dmenu -matching fuzzy -no-custom -p "Search with" )
+
+  if [[ -n "$platform" ]]; then
+    query=$( (echo ) | rofi -dmenu -matching fuzzy -p "Query > " )
+
+    if [[ -n "$query" ]]; then
+      url=${URLS[$platform]}$query
+      xdg-open "$url"
+    else
+      exit
+    fi
+
+  else
+    exit
+  fi
+}
+
+main
+
+exit 0
