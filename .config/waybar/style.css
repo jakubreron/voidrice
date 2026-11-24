@@ -322,7 +322,6 @@ tooltip * {
 #memory.warning:hover,
 #cpu.warning:hover,
 #network.linked:hover,
-#battery.warning:not(.charging):hover,
 #power-profiles-daemon.performance:hover,
 #custom-powersave.performance:hover,
 #custom-dnd.dnd:hover {
@@ -333,8 +332,7 @@ tooltip * {
 #memory.critical:hover,
 #cpu.critical:hover,
 #network.disconnected:hover,
-#network.disabled:hover,
-#battery.critical:not(.charging):hover {
+#network.disabled:hover {
   color: @m_critical_hover;
 }
 
@@ -344,7 +342,18 @@ tooltip * {
   color: @m_fg_alt_hover;
 }
 
-#bluetooth.connected:hover,
+#bluetooth.connected:hover {
+  color: @m_connected_hover;
+}
+
+#battery.warning:not(.charging):hover {
+  color: @m_warning_hover;
+}
+
+#battery.critical:not(.charging):hover {
+  color: @m_critical_hover;
+}
+
 #pulseaudio.output.bluetooth:not(.muted):hover {
   color: @m_connected_hover;
 }
