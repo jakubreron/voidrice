@@ -28,6 +28,7 @@ shortcuts.vim
 .config/fcitx5/conf/notifications.conf
 
 .local/share/rofi/rofi_calc_history
+.config/zsh/.zsh_history
 
 .local/share/applications/*
 /.config/easyeffects/db/easyeffectsrc
