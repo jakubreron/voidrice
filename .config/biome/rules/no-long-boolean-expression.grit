@@ -1,0 +1,9 @@
+or { JsIfStatement(test = $test), JsConditionalExpression(test = $test), JsWhileStatement(test = $test) } where {
+	$test <: JsLogicalExpression(left = $left, right = $right),
+	or { $left <: contains JsLogicalExpression(), $right <: contains JsLogicalExpression() },
+	register_diagnostic(
+		span = $test,
+		message = "Extract a condition with 3+ parts to a named predicate function (`isEligible(user)`), then use it here.",
+		severity = "error"
+	)
+}
