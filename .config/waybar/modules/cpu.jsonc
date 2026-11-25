@@ -10,7 +10,7 @@
     "format-critical": "󰀨 {usage}%",
     "min-length": 8,
     "max-length": 8,
-    "tooltip": false,
+    "tooltip-format": "CPU usage: {usage}%\nLoad: {load}\nFrequency: {avg_frequency} GHz",
     "on-click": "$TERMINAL --title cli_system_monitor --command $CLI_SYSTEM_MONITOR"
   }
 }

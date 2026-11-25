@@ -9,10 +9,10 @@
     "on-click": "rofi-bluetooth",
     "on-click-right": "blueberry",
     "tooltip-format": "Device Addr: {device_address}",
-    "tooltip-format-on": "Bluetooth Disconnected",
+    "tooltip-format-on": "Bluetooth: on, no device connected",
     "tooltip-format-connected": "Device: {device_alias}",
-    "tooltip-format-off": "Bluetooth Off",
-    "tooltip-format-disabled": "Bluetooth Disabled",
+    "tooltip-format-off": "Bluetooth: off",
+    "tooltip-format-disabled": "Bluetooth: disabled",
     "tooltip-format-connected-battery": "Device: {device_alias}\nBattery: {device_battery_percentage}%",
     "tooltip-format-enumerate-connected": "Device: {device_alias}",
     "tooltip-format-enumerate-connected-battery": "Device: {device_alias}\nBattery: {device_battery_percentage}%"
