@@ -1,0 +1,9 @@
+or { TsObjectType(), TsInterfaceDeclaration() } as $shape where {
+	$shape <: contains TsPropertySignatureTypeMember(name = r"(?i)^(?:is|has)?(?:loading|pending|fetching)$"),
+	$shape <: contains TsPropertySignatureTypeMember(name = r"(?i)^(?:is|has)?(?:error|success)$"),
+	register_diagnostic(
+		span = $shape,
+		message = "Model async state as one `status` union (`{ status: 'idle' | 'loading' | 'error'; error?: string }`), not several status flags.",
+		severity = "error"
+	)
+}
