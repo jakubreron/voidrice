@@ -10,7 +10,8 @@
 		"./rules/own-functions-take-one-options-object.grit",
 		"./rules/no-boolean-parameter.grit",
 		"./rules/no-event-named-callbacks.grit",
-		"./rules/no-status-flag-pairs.grit"
+		"./rules/no-status-flag-pairs.grit",
+		"./rules/no-long-boolean-expression.grit"
 	],
 	"files": {
 		"includes": ["**", "!**/waybar/**/*.css"]
