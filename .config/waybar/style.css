@@ -310,6 +310,7 @@ tooltip * {
 #cpu:hover,
 #memory:hover,
 #temperature:hover,
+#custom-powersave:hover,
 #power-profiles-daemon:hover {
   color: @m_fg_hover;
 }
