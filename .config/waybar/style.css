@@ -416,3 +416,15 @@ box:hover > #custom-powersave.powersave {
   background-color: @m_bg_2;
   color: @m_bg_1;
 }
+
+/* ---------- External Display Overrides ---------- */
+
+/* Battery takes the bg_2 slot previously held by backlight */
+#waybar.external #battery {
+  background-color: @m_bg_2;
+}
+
+/* Give power-profiles-daemon the right-edge padding previously on custom/powersave */
+#waybar.external #power-profiles-daemon {
+  padding: 0 10px 0 6px;
+}
