@@ -10,6 +10,7 @@
     "no-empty-source": true,
     "declaration-block-no-duplicate-properties": true,
     "shorthand-property-no-redundant-values": true,
+    "declaration-block-no-redundant-longhand-properties": true,
     "color-named": "never",
     "color-hex-length": "long",
     "color-function-notation": "modern",
