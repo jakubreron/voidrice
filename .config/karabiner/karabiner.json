@@ -2118,6 +2118,14 @@
       "devices": [
         {
           "identifiers": {
+            "is_pointing_device": true,
+            "product_id": 50475,
+            "vendor_id": 1133
+          },
+          "mouse_flip_vertical_wheel": true
+        },
+        {
+          "identifiers": {
             "is_keyboard": true,
             "product_id": 834,
             "vendor_id": 1452
@@ -2175,6 +2183,7 @@
             "vendor_id": 6127
           },
           "ignore": false,
+          "mouse_flip_vertical_wheel": true,
           "simple_modifications": [
             {
               "from": { "key_code": "left_command" },
