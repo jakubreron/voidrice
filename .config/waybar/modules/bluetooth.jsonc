@@ -3,7 +3,7 @@
     "format": "󰂯",
     "format-on": "󰂰",
     "format-connected": "󰂱 {device_alias}",
-    "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+    "format-connected-battery": "󰂱 {device_alias} 󰂂 {device_battery_percentage}%",
     "format-off": "󰂲",
     "format-disabled": "󰂲",
     "on-click": "rofi-bluetooth",
