@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Print a spinner frame while a finger is on the fingerprint reader, nothing otherwise.
+# Used by the hyprlock label. Needs fprintd to report finger-present, not every reader does.
+
+frames=(⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏)
+
+present=$(busctl --system get-property net.reactivated.Fprint /net/reactivated/Fprint/Device/0 net.reactivated.Fprint.Device finger-present 2>/dev/null)
+
+if [ "$present" = "b true" ]; then
+	echo "${frames[$(($(date +%s%3N) / 100 % ${#frames[@]}))]}"
+fi
