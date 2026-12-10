@@ -5,6 +5,8 @@ export QT_IM_MODULE='fcitx'
 export SDL_IM_MODULE='fcitx'
 export XMODIFIERS='@im=fcitx'
 
+export CHROME_PATH="/usr/bin/chromium"
+
 export GUI_FILE_EXPLORER="nautilus"
 export GUI_IMAGE_VIEWER="loupe"
 export GUI_MAIL_CLIENT="sealwax"
