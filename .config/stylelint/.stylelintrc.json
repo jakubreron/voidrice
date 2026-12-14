@@ -11,6 +11,7 @@
     "declaration-block-no-duplicate-properties": true,
     "shorthand-property-no-redundant-values": true,
     "declaration-block-no-redundant-longhand-properties": true,
+    "declaration-property-unit-allowed-list": { "font-size": ["rem", "vw"] },
     "color-named": "never",
     "color-hex-length": "long",
     "color-function-notation": "modern",
