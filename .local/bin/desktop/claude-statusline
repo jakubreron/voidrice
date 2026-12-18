@@ -21,14 +21,24 @@ if [ "$dir" != "-" ] && git_status=$(git -C "$dir" --no-optional-locks status --
 	done <<<"$git_status"
 fi
 
+# Colors are the terminal's own palette slots, so they follow the Alacritty theme set-theme switches. The bright
+# slots are the darker ones on the light theme (about 4.4 to 5.9:1 on its background, the normal ones only 2.2 to 3.7:1).
+# The dim color is the normal white on light (4.3:1) and the bright black on dark (4.5:1).
+theme_file="${XDG_CONFIG_HOME:-$HOME/.config}/alacritty/colorscheme.toml"
 dim=$'\e[90m'
+if [[ -r $theme_file && $(<"$theme_file") == *light* ]]; then
+	dim=$'\e[37m'
+fi
+blue=$'\e[94m'
+magenta=$'\e[95m'
+cyan=$'\e[96m'
 reset=$'\e[0m'
 sep=" ${dim}|${reset} "
 
 out="${model}"
-[ "$effort" != "-" ] && out+="${sep}"$'\e[34m'"${effort}${reset}"
+[ "$effort" != "-" ] && out+="${sep}${blue}${effort}${reset}"
 out+="${sep}${dim}${pct}%${reset}"
-[ -n "$branch" ] && out+="${sep}"$'\e[35m'"⎇ ${branch}${reset}"
-[ "$changes" -gt 0 ] && out+="${sep}"$'\e[33m'"~${changes}${reset}"
+[ -n "$branch" ] && out+="${sep}${magenta}⎇ ${branch}${reset}"
+[ "$changes" -gt 0 ] && out+="${sep}${cyan}~${changes}${reset}"
 
 printf '%s\n' "$out"
