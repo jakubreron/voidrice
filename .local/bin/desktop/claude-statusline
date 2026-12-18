@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+# Minimal Claude Code status line: model, effort, context used, git branch and changed files.
+# One jq and one git per run instead of a Node process (about 0.4 s) that spawns several more,
+# each of which the endpoint-security agents scan.
+
+# "-" stands for a missing value, so read does not collapse empty tab-separated fields
+IFS=$'\t' read -r model effort pct dir < <(
+	jq -r '[.model.display_name // "-", .effort.level // "-", (.context_window.used_percentage // 0 | floor | tostring), .workspace.current_dir // .cwd // "-"] | @tsv'
+)
+
+branch=""
+changes=0
+if [ "$dir" != "-" ] && git_status=$(git -C "$dir" --no-optional-locks status --porcelain=v2 --branch --untracked-files=no 2>/dev/null); then
+	while IFS= read -r line; do
+		case $line in
+		'# branch.head '*) branch=${line#'# branch.head '} ;;
+		'#'*) ;;
+		*) changes=$((changes + 1)) ;;
+		esac
+	done <<<"$git_status"
+fi
+
+dim=$'\e[90m'
+reset=$'\e[0m'
+sep=" ${dim}|${reset} "
+
+out="${model}"
+[ "$effort" != "-" ] && out+="${sep}"$'\e[34m'"${effort}${reset}"
+out+="${sep}${dim}${pct}%${reset}"
+[ -n "$branch" ] && out+="${sep}"$'\e[35m'"⎇ ${branch}${reset}"
+[ "$changes" -gt 0 ] && out+="${sep}"$'\e[33m'"~${changes}${reset}"
+
+printf '%s\n' "$out"
