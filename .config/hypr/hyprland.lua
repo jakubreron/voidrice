@@ -309,7 +309,7 @@ hl.bind(small_keymap("backspace"), hl.dsp.exec_cmd("rofi-power-menu"))
 hl.bind(combo_keymap("backspace"), hl.dsp.exec_cmd("systemctl suspend -i"))
 
 hl.bind(small_keymap("Return"), hl.dsp.exec_cmd(TERMINAL))
-hl.bind(combo_keymap("Return"), hl.dsp.exec_cmd(TERMINAL .. " --command " .. EDITOR .. " -c VimwikiIndex"))
+hl.bind(combo_keymap("Return"), hl.dsp.exec_cmd(TERMINAL .. " --command " .. EDITOR .. " -c NotesIndex"))
 
 hl.bind(small_keymap("w"), hl.dsp.exec_cmd(BROWSER))
 hl.bind(combo_keymap("w"), hl.dsp.exec_cmd(BACKUP_BROWSER))

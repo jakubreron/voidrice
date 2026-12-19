@@ -303,7 +303,7 @@
                 },
                 "to": [
                   {
-                    "shell_command": "/bin/zsh -l -c '$TERMINAL -e /bin/zsh -l -c \"nvim -c VimwikiIndex\"'"
+                    "shell_command": "/bin/zsh -l -c '$TERMINAL -e /bin/zsh -l -c \"nvim -c NotesIndex\"'"
                   }
                 ],
                 "type": "basic"
