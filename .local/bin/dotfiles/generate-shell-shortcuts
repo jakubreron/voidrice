@@ -1,8 +1,5 @@
 #!/bin/sh
 
-bmdirs="$BOOKMARKS_DIR/dirs"
-bmfiles="$BOOKMARKS_DIR/files"
-
 # Output locations. Unactivated progs should go to /dev/null.
 shortcuts_path="$ZDOTDIR/shortcuts"
 
@@ -15,15 +12,13 @@ zsh_named_dirs="$shortcuts_path/zshnameddirrc"
 printf "# vim: filetype=sh\\nalias " > "$shell_shortcuts"
 : > "$zsh_named_dirs"
 
-# Format the `directories` file in the correct syntax and sent it to all three configs.
-eval "echo \"$(cat "$bmdirs")\"" | \
-awk "!/^\s*#/ && !/^\s*\$/ {gsub(\"\\\s*#.*$\",\"\");
-	printf(\"%s=\42cd %s && ls -A\42 \\\\\n\",\$1,\$2)   >> \"$shell_shortcuts\" ;
-	printf(\"hash -d %s=%s \n\",\$1,\$2)                 >> \"$zsh_named_dirs\"  }"
-
-# Format the `files` file in the correct syntax and sent it to both configs.
-eval "echo \"$(cat "$bmfiles")\"" | \
-awk "!/^\s*#/ && !/^\s*\$/ {gsub(\"\\\s*#.*$\",\"\");
-	printf(\"%s=\42\$EDITOR %s\42 \\\\\n\",\$1,\$2)  >> \"$shell_shortcuts\" ;
-	printf(\"hash -d %s=%s \n\",\$1,\$2)             >> \"$zsh_named_dirs\"  } " && \
-	log-pretty-message "Shell shortcuts generated" "✅"
+# Every line of $BOOKMARKS_FILE is "Key path": the key cds into the folder, its lowercase twin opens the folder in $EDITOR.
+# A twin that is already a command (cd, ls, tr, vi, ...) is skipped so the bookmark never shadows it.
+eval "echo \"$(cat "$BOOKMARKS_FILE")\"" | awk -v shortcuts="$shell_shortcuts" -v named_dirs="$zsh_named_dirs" '
+!/^[ \t]*#/ && !/^[ \t]*$/ {
+	sub(/[ \t]*#.*$/, "")
+	printf("%s=\"cd %s && ls -A\" \\\n", $1, $2) >> shortcuts
+	printf("hash -d %s=%s \n", $1, $2) >> named_dirs
+	twin = tolower($1)
+	if (system("command -v " twin " >/dev/null 2>&1") != 0) printf("%s=\"$EDITOR %s\" \\\n", twin, $2) >> shortcuts
+}' && log-pretty-message "Shell shortcuts generated" "✅"

@@ -15,7 +15,7 @@ set +a
 
 # Tool config in XDG_CONFIG_HOME
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-export BOOKMARKS_DIR="$ZDOTDIR/bookmarks"
+export BOOKMARKS_FILE="$ZDOTDIR/bookmarks"
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
 export GEMINI_CONFIG_DIR="$XDG_CONFIG_HOME/gemini"
 export CODEX_HOME="$XDG_CONFIG_HOME/codex"
