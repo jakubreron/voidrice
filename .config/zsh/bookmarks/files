@@ -3,7 +3,7 @@ cfz      $ZDOTDIR/.zshrc
 cfpp     $ZDOTDIR/profile/profile.paths
 cfa      $HOME/.agents/
 cfA      $ZDOTDIR/aliases
-cfb      $ZDOTDIR/bookmarks
+cfb      $BOOKMARKS_DIR
 
 cfh      $XDG_CONFIG_HOME/hypr
 cfw      $XDG_CONFIG_HOME/waybar

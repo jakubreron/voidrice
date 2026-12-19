@@ -1,7 +1,7 @@
 #!/bin/sh
 
-bmdirs="$ZDOTDIR/bookmarks/dirs"
-bmfiles="$ZDOTDIR/bookmarks/files"
+bmdirs="$BOOKMARKS_DIR/dirs"
+bmfiles="$BOOKMARKS_DIR/files"
 
 # Output locations. Unactivated progs should go to /dev/null.
 shortcuts_path="$ZDOTDIR/shortcuts"
