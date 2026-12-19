@@ -1,4 +1,0 @@
-#!/bin/sh
-git -C "$VIMWIKI_DIR" add -- .
-git -C "$VIMWIKI_DIR" diff --cached --quiet -- . || git -C "$VIMWIKI_DIR" -c commit.gpgsign=false commit -m "docs(vimwiki): daily backup $(date +%F)" -- .
-git -C "$VIMWIKI_DIR" push

@@ -1,0 +1,4 @@
+#!/bin/sh
+git -C "$NOTES_DIR" add -- .
+git -C "$NOTES_DIR" diff --cached --quiet -- . || git -C "$NOTES_DIR" -c commit.gpgsign=false commit -m "docs(notes): daily backup $(date +%F)" -- .
+git -C "$NOTES_DIR" push
