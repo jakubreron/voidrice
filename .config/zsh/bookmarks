@@ -1,3 +1,5 @@
+# key path: the uppercase key cds into the folder, its lowercase twin opens the folder in $EDITOR
+
 Dw $XDG_DOWNLOAD_DIR
 Pi $XDG_PICTURES_DIR
 Vi $XDG_VIDEOS_DIR
