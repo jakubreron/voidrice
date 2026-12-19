@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Builds neovim HEAD by hand: Homebrew's formula lacks libghostty-vt, which upstream now needs.
+# Brew still provides the other libs and zig (brew install zig cmake gettext libuv luv lpeg luajit tree-sitter unibilium utf8proc).
+set -euo pipefail
+
+prefix="$HOME/.local/nvim-head"
+brew_prefix="$(brew --prefix)"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+log-pretty-message "Cloning neovim HEAD" "📥"
+git clone -q --filter=blob:none https://github.com/neovim/neovim "$work/src"
+
+# The deps dir must live outside the neovim repo: ghostty runs `git describe` and panics on neovim's tags.
+log-pretty-message "Building bundled libghostty-vt and treesitter parsers" "🔨"
+cmake -S "$work/src/cmake.deps" -B "$work/deps" -DUSE_BUNDLED=OFF -DUSE_BUNDLED_TS_PARSERS=ON \
+  -DUSE_BUNDLED_GHOSTTY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" \
+  -DCMAKE_PREFIX_PATH="$brew_prefix" >/dev/null
+cmake --build "$work/deps" >/dev/null
+
+mkdir -p "$prefix"
+cp -R "$work/deps/usr/lib" "$work/deps/usr/include" "$prefix/"
+
+log-pretty-message "Building neovim" "🔨"
+sed -i '' 's/--dirty/--dirty=-Homebrew/' "$work/src/cmake/GenerateVersion.cmake"
+cmake -S "$work/src" -B "$work/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" \
+  -DCMAKE_PREFIX_PATH="$prefix;$brew_prefix" -DCMAKE_INSTALL_RPATH="$prefix/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
+  -DLUV_LIBRARY="$brew_prefix/opt/luv/lib/libluv.dylib" -DLIBUV_LIBRARY="$brew_prefix/opt/libuv/lib/libuv.dylib" \
+  -DLPEG_LIBRARY="$brew_prefix/opt/lpeg/lib/liblpeg.dylib" >/dev/null
+cmake --build "$work/build" >/dev/null
+cmake --install "$work/build" >/dev/null
+
+ln -sf "$prefix/bin/nvim" "$brew_prefix/bin/nvim"
+
+log-pretty-message "Installed $(nvim --version | head -1)" "✅"
