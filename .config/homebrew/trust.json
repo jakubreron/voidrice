@@ -1,6 +1,11 @@
 {
   "trustedtaps": [
     "felixkratz/formulae",
-    "koekeishiya/formulae"
+    "koekeishiya/formulae",
+    "local/casks"
+  ],
+  "trustedcasks": [
+    "local/casks/alacritty",
+    "local/casks/chromium"
   ]
 }
